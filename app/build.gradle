@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.worldnarrator.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ru.worldnarrator.app'
+        minSdk 29          // Android 10+: сохранение картинок в «Загрузки» без разрешений
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Постоянный ключ подписи лежит в проекте (пароль android): каждая новая сборка ставится поверх прежней
+    // без удаления приложения. Для личной установки на свой телефон этого достаточно.
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Сторонних библиотек нет: приложение только показывает страницу «Мира-рассказчика» с вашего ПК.
+}
